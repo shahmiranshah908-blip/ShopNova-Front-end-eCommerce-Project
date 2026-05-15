@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopNova — Global Marketplace</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Fonts (loaded in <head> for fast font rendering) -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="toast" id="toast">✓ Item added to cart</div>
+
+<!-- HEADER  or start -->
+<header>
+  <div class="header-top">
+    <div class="logo" onclick="showPage('home')">Shop<span>Nova</span></div>
+    <div class="search-bar">
+      <select class="search-select">
+        <option>All Categories</option>
+        <option>Electronics</option>
+        <option>Clothing</option>
+        <option>Home & Garden</option>
+        <option>Sports</option>
+      </select>
+      <input class="search-input" type="text" id="searchInput" placeholder="Search products, brands, suppliers..." />
+      <button class="search-btn" onclick="handleSearch()">🔍</button>
+    </div>
+    <div class="header-actions">
+      <div class="hdr-action" onclick="showPage('home')">
+        <span class="icon">👤</span>
+        <span>Account</span>
+      </div>
+      <div class="hdr-action">
+        <span class="icon">💬</span>
+        <span>Messages</span>
+      </div>
+      <div class="hdr-action" onclick="showPage('cart')" style="position:relative">
+        <span class="icon">🛒</span>
+        <span>Cart</span>
+        <span class="cart-badge" id="cartBadge">3</span>
+      </div>
+      <button class="btn-login">Log In</button>
+    </div>
+  </div>
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <div class="nav-categories">☰ All Categories</div>
+      <div class="nav-links">
+        <div class="nav-link hot" onclick="showPage('home')"> Hot Offers</div>
+        <div class="nav-link" onclick="showPage('home')"> Gift Boxes</div>
+        <div class="nav-link active" onclick="showPage('home')">Home</div>
+        <div class="nav-link" onclick="showPage('listing')">Electronics</div>
+        <div class="nav-link" onclick="showPage('listing')">Clothing</div>
+        <div class="nav-link" onclick="showPage('listing')">Home & Garden</div>
+        <div class="nav-link" onclick="showPage('listing')">Sports</div>
+        <div class="nav-link" onclick="showPage('listing')">Machinery</div>
+      </div>
+      <div class="nav-right">
+        <div class="lang-sel"> EN / USD ▾</div>
+        <div class="lang-sel"> Ship to: PK ▾</div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ========================= HOME PAGE start========================= -->
+<div class="page active" id="page-home">
+
+  <!-- HERO page-->
+  <div class="hero">
+    <div class="hero-inner">
+      <!-- Sidebar  for categories-->
+      <div class="hero-sidebar">
+        <div class="sidebar-item"><span class="si-icon"></span> Automobiles</div>
+        <div class="sidebar-item"><span class="si-icon"></span> Clothes & Wear</div>
+        <div class="sidebar-item"><span class="si-icon"></span> Home Interiors</div>
+        <div class="sidebar-item"><span class="si-icon"></span> Computers & Tech</div>
+        <div class="sidebar-item"><span class="si-icon"></span> Tools & Equipment</div>
+        <div class="sidebar-item"><span class="si-icon"></span> Sports & Outdoor</div>
+        <div class="sidebar-item"><span class="si-icon"></span> Animal & Pets</div>
+        <div class="sidebar-item"><span class="si-icon"></span> Machinery Tools</div>
+        <div class="sidebar-item"><span class="si-icon"></span> Health & Beauty</div>
+        <div class="sidebar-item"><span class="si-icon"></span> More Categories →</div>
+      </div>
+
+      <!-- Main Banner of the page -->
+      <div class="hero-banner">
+        <div style="position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1498049794561-7780e7231661?w=900&q=80') center/cover;opacity:0.2;"></div>
+        <div class="hero-banner-content fade-in">
+          <div class="hero-badge">✨ New Season Collection</div>
+          <div class="hero-title">Latest Trending<br/><span>Electronic Items</span></div>
+          <div class="hero-sub">Discover the best deals from top global suppliers</div>
+          <button class="btn-hero" onclick="showPage('listing')">Shop Now →</button>
+        </div>
+        <div style="position:absolute;right:0;top:0;width:45%;height:100%;overflow:hidden;border-radius:0 var(--radius-lg) var(--radius-lg) 0;">
+          <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=500&q=80" alt="Electronics" style="width:100%;height:100%;object-fit:cover;opacity:0.5;" />
+        </div>
+      </div>
+
+      <!-- Side panels of the page -->
+      <div class="hero-panels">
+        <div class="hero-panel">
+          <div class="panel-title">Get US$10 Off</div>
+          <div class="panel-value">$10</div>
+          <div class="panel-sub">With a new supplier</div>
+          <button class="btn-promo" style="margin-top:10px;font-size:12px;padding:6px 12px;">Claim Now</button>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-title">Send Quotes</div>
+          <div style="font-size:13px;opacity:0.85;margin-top:4px;">Send quotes with supplier preferences instantly</div>
+          <button class="btn-promo" style="margin-top:10px;font-size:12px;padding:6px 12px;">Send Inquiry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEALS TIMER  -->
+  <div class="deals-section">
+    <div class="deals-inner">
+      <div class="deals-label">
+        <div class="title">Deals & Offers</div>
+        <div class="sub">Hygiene equipment</div>
+      </div>
+      <div class="timer">
+        <div class="timer-block"><span class="num" id="t-days">04</span><span class="lbl">Days</span></div>
+        <span class="timer-sep">:</span>
+        <div class="timer-block"><span class="num" id="t-hours">13</span><span class="lbl">Hours</span></div>
+        <span class="timer-sep">:</span>
+        <div class="timer-block"><span class="num" id="t-mins">34</span><span class="lbl">Min</span></div>
+        <span class="timer-sep">:</span>
+        <div class="timer-block"><span class="num" id="t-secs">56</span><span class="lbl">Sec</span></div>
+      </div>
+      <div class="deal-card" onclick="showPage('detail')">
+        <img class="deal-img" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=150&q=80" alt="Watch" />
+        <div class="deal-name">Smart Watches</div>
+        <div class="deal-disc">-25%</div>
+      </div>
+      <div class="deal-card" onclick="showPage('detail')">
+        <img class="deal-img" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=150&q=80" alt="Laptop" />
+        <div class="deal-name">Laptops</div>
+        <div class="deal-disc">-15%</div>
+      </div>
+      <div class="deal-card" onclick="showPage('detail')">
+        <img class="deal-img" src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=150&q=80" alt="Camera" />
+        <div class="deal-name">GoPro Cameras</div>
+        <div class="deal-disc">-40%</div>
+      </div>
+      <div class="deal-card" onclick="showPage('detail')">
+        <img class="deal-img" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=150&q=80" alt="Headphones" />
+        <div class="deal-name">Headphones</div>
+        <div class="deal-disc">-25%</div>
+      </div>
+      <div class="deal-card" onclick="showPage('detail')">
+        <img class="deal-img" src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=150&q=80" alt="Canon" />
+        <div class="deal-name">Canon Cameras</div>
+        <div class="deal-disc">-25%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES Section -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Browse <span>Categories</span></div>
+      <button class="btn-view-all" onclick="showPage('listing')">View All</button>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card fade-in delay-1" onclick="showPage('listing')">
+        <div class="cat-icon">📱</div>
+        <div class="cat-name">Mobiles</div>
+        <div class="cat-count">1,240 items</div>
+      </div>
+      <div class="cat-card fade-in delay-2" onclick="showPage('listing')">
+        <div class="cat-icon">💻</div>
+        <div class="cat-name">Laptops</div>
+        <div class="cat-count">842 items</div>
+      </div>
+      <div class="cat-card fade-in delay-3" onclick="showPage('listing')">
+        <div class="cat-icon">📷</div>
+        <div class="cat-name">Cameras</div>
+        <div class="cat-count">530 items</div>
+      </div>
+      <div class="cat-card fade-in delay-4" onclick="showPage('listing')">
+        <div class="cat-icon">🎧</div>
+        <div class="cat-name">Audio</div>
+        <div class="cat-count">711 items</div>
+      </div>
+      <div class="cat-card fade-in" onclick="showPage('listing')">
+        <div class="cat-icon">⌚</div>
+        <div class="cat-name">Watches</div>
+        <div class="cat-count">329 items</div>
+      </div>
+      <div class="cat-card fade-in" onclick="showPage('listing')">
+        <div class="cat-icon">👗</div>
+        <div class="cat-name">Fashion</div>
+        <div class="cat-count">3,210 items</div>
+      </div>
+      <div class="cat-card fade-in" onclick="showPage('listing')">
+        <div class="cat-icon">🏠</div>
+        <div class="cat-name">Home</div>
+        <div class="cat-count">1,890 items</div>
+      </div>
+      <div class="cat-card fade-in" onclick="showPage('listing')">
+        <div class="cat-icon">⚽</div>
+        <div class="cat-name">Sports</div>
+        <div class="cat-count">654 items</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMO BANNERS  -->
+  <div class="promo-grid">
+    <div class="promo-card">
+      <div class="promo-text">
+        <h3>Home & Outdoor</h3>
+        <p>Best deals on furniture</p>
+        <button class="btn-promo" onclick="showPage('listing')">Source Now</button>
+      </div>
+      <div class="promo-emoji">🛋️</div>
+    </div>
+    <div class="promo-card">
+      <div class="promo-text">
+        <h3>Consumer Electronics</h3>
+        <p>Latest tech gadgets</p>
+        <button class="btn-promo" onclick="showPage('listing')">Source Now</button>
+      </div>
+      <div class="promo-emoji">🖥️</div>
+    </div>
+    <div class="promo-card">
+      <div class="promo-text">
+        <h3>Fashion & Apparel</h3>
+        <p>Trending styles worldwide</p>
+        <button class="btn-promo" onclick="showPage('listing')">Source Now</button>
+      </div>
+      <div class="promo-emoji">👟</div>
+    </div>
+  </div>
+
+  <!-- Main HOME PRODUCTS  -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Home & <span>Outdoor</span></div>
+      <button class="btn-view-all" onclick="showPage('listing')">Source Now</button>
+    </div>
+    <div class="product-grid">
+      <div class="product-card fade-in delay-1">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80" alt="Sofa" />
+          <span class="badge badge-new">NEW</span>
+          <button class="fav-btn">♡</button>
+          <div class="card-actions">
+            <button class="btn-cart" onclick="addToCart(event)">Add to Cart</button>
+            <button class="btn-quick" onclick="showPage('detail')">👁</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Sofas & Chairs</div>
+          <div class="card-name">Luxury Soft Sofa</div>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="rating-val">4.9</span><span class="rating-count">(128)</span></div>
+          <div class="card-price"><span class="price-new">$19.00</span><span class="price-old">$35.00</span></div>
+        </div>
+      </div>
+      <div class="product-card fade-in delay-2">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80" alt="Kitchen" />
+          <button class="fav-btn">♡</button>
+          <div class="card-actions">
+            <button class="btn-cart" onclick="addToCart(event)">Add to Cart</button>
+            <button class="btn-quick" onclick="showPage('detail')">👁</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Kitchen</div>
+          <div class="card-name">Modern Kitchen Mixer</div>
+          <div class="card-rating"><span class="stars">★★★★☆</span><span class="rating-val">4.3</span><span class="rating-count">(87)</span></div>
+          <div class="card-price"><span class="price-new">$100.00</span><span class="price-old">$149.00</span><span class="price-disc">-33%</span></div>
+        </div>
+      </div>
+      <div class="product-card fade-in delay-3">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&q=80" alt="Coffee" />
+          <span class="badge badge-hot">HOT</span>
+          <button class="fav-btn">♡</button>
+          <div class="card-actions">
+            <button class="btn-cart" onclick="addToCart(event)">Add to Cart</button>
+            <button class="btn-quick" onclick="showPage('detail')">👁</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Appliances</div>
+          <div class="card-name">Coffee Maker Pro</div>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="rating-val">4.8</span><span class="rating-count">(215)</span></div>
+          <div class="card-price"><span class="price-new">$10.00</span><span class="price-old">$24.00</span><span class="price-disc">-58%</span></div>
+        </div>
+      </div>
+      <div class="product-card fade-in delay-4">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=400&q=80" alt="Blender" />
+          <button class="fav-btn">♡</button>
+          <div class="card-actions">
+            <button class="btn-cart" onclick="addToCart(event)">Add to Cart</button>
+            <button class="btn-quick" onclick="showPage('detail')">👁</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Kitchen</div>
+          <div class="card-name">Electric Blender</div>
+          <div class="card-rating"><span class="stars">★★★★☆</span><span class="rating-val">4.1</span><span class="rating-count">(56)</span></div>
+          <div class="card-price"><span class="price-new">$39.00</span></div>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400&q=80" alt="Dishes" />
+          <span class="badge badge-sale">SALE</span>
+          <button class="fav-btn">♡</button>
+          <div class="card-actions">
+            <button class="btn-cart" onclick="addToCart(event)">Add to Cart</button>
+            <button class="btn-quick" onclick="showPage('detail')">👁</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Kitchenware</div>
+          <div class="card-name">Kitchen Dish Set</div>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="rating-val">4.7</span><span class="rating-count">(302)</span></div>
+          <div class="card-price"><span class="price-new">$19.00</span><span class="price-old">$29.00</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ELECTRONICS PRODUCTS -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-header">
+      <div class="section-title">Consumer <span>Electronics</span></div>
+      <button class="btn-view-all" onclick="showPage('listing')">Source Now</button>
+    </div>
+    <div class="product-grid">
+      <div class="product-card fade-in">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" alt="Watch" />
+          <span class="badge badge-new">NEW</span>
+          <button class="fav-btn">♡</button>
+          <div class="card-actions">
+            <button class="btn-cart" onclick="addToCart(event)">Add to Cart</button>
+            <button class="btn-quick" onclick="showPage('detail')">👁</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Wearables</div>
+          <div class="card-name">Smart Watch Pro</div>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="rating-val">4.9</span><span class="rating-count">(340)</span></div>
+          <div class="card-price"><span class="price-new">$19.00</span><span class="price-old">$49.00</span><span class="price-disc">-61%</span></div>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&q=80" alt="Camera" />
+          <button class="fav-btn">♡</button>
+          <div class="card-actions">
+            <button class="btn-cart" onclick="addToCart(event)">Add to Cart</button>
+            <button class="btn-quick" onclick="showPage('detail')">👁</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Cameras</div>
+          <div class="card-name">DSLR Camera EOS</div>
+          <div class="card-rating"><span class="stars">★★★★☆</span><span class="rating-val">4.4</span><span class="rating-count">(92)</span></div>
+          <div class="card-price"><span class="price-new">$89.00</span><span class="price-old">$120.00</span></div>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" alt="Headphones" />
+          <span class="badge badge-hot">HOT</span>
+          <button class="fav-btn">♡</button>
+          <div class="card-actions">
+            <button class="btn-cart" onclick="addToCart(event)">Add to Cart</button>
+            <button class="btn-quick" onclick="showPage('detail')">👁</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Audio</div>
+          <div class="card-name">Pro Headphones</div>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="rating-val">4.8</span><span class="rating-count">(567)</span></div>
+          <div class="card-price"><span class="price-new">$10.00</span><span class="price-old">$25.00</span><span class="price-disc">-60%</span></div>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=80" alt="Gaming" />
+          <button class="fav-btn">♡</button>
+          <div class="card-actions">
+            <button class="btn-cart" onclick="addToCart(event)">Add to Cart</button>
+            <button class="btn-quick" onclick="showPage('detail')">👁</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Gaming</div>
+          <div class="card-name">Gaming Setup Kit</div>
+          <div class="card-rating"><span class="stars">★★★★☆</span><span class="rating-val">4.2</span><span class="rating-count">(143)</span></div>
+          <div class="card-price"><span class="price-new">$35.00</span><span class="price-old">$60.00</span><span class="price-disc">-42%</span></div>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80" alt="Laptop" />
+          <span class="badge badge-sale">SALE</span>
+          <button class="fav-btn">♡</button>
+          <div class="card-actions">
+            <button class="btn-cart" onclick="addToCart(event)">Add to Cart</button>
+            <button class="btn-quick" onclick="showPage('detail')">👁</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Computers</div>
+          <div class="card-name">Laptop Ultrabook</div>
+          <div class="card-rating"><span class="stars">★★★★★</span><span class="rating-val">4.7</span><span class="rating-count">(289)</span></div>
+          <div class="card-price"><span class="price-new">$340.00</span><span class="price-old">$499.00</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECOMMENDED Items -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-header">
+      <div class="section-title">Recommended <span>Items</span></div>
+      <button class="btn-view-all" onclick="showPage('listing')">View All</button>
+    </div>
+    <div class="product-grid" style="grid-template-columns:repeat(5,1fr)">
+      <div class="product-card fade-in" onclick="showPage('detail')">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=400&q=80" alt="Shirt" />
+          <button class="fav-btn">♡</button>
+          <div class="card-actions"><button class="btn-cart" onclick="addToCart(event)">Add to Cart</button></div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">T-Shirts Multi Color</div>
+          <div class="card-price"><span class="price-new">$10.30</span></div>
+        </div>
+      </div>
+      <div class="product-card fade-in" onclick="showPage('detail')">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80" alt="Jeans" />
+          <button class="fav-btn">♡</button>
+          <div class="card-actions"><button class="btn-cart" onclick="addToCart(event)">Add to Cart</button></div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Jeans Shorts Blue</div>
+          <div class="card-price"><span class="price-new">$10.30</span></div>
+        </div>
+      </div>
+      <div class="product-card fade-in" onclick="showPage('detail')">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1544441893-675973e31985?w=400&q=80" alt="Coat" />
+          <span class="badge badge-new">NEW</span>
+          <button class="fav-btn">♡</button>
+          <div class="card-actions"><button class="btn-cart" onclick="addToCart(event)">Add to Cart</button></div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Brown Winter Coat</div>
+          <div class="card-price"><span class="price-new">$12.50</span></div>
+        </div>
+      </div>
+      <div class="product-card fade-in" onclick="showPage('detail')">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80" alt="Bag" />
+          <button class="fav-btn">♡</button>
+          <div class="card-actions"><button class="btn-cart" onclick="addToCart(event)">Add to Cart</button></div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Travel Jeans Bag</div>
+          <div class="card-price"><span class="price-new">$34.00</span></div>
+        </div>
+      </div>
+      <div class="product-card fade-in" onclick="showPage('detail')">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?w=400&q=80" alt="Wallet" />
+          <span class="badge badge-sale">SALE</span>
+          <button class="fav-btn">♡</button>
+          <div class="card-actions"><button class="btn-cart" onclick="addToCart(event)">Add to Cart</button></div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Leather Wallet</div>
+          <div class="card-price"><span class="price-new">$99.00</span><span class="price-old">$120.00</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPPLIER FEATURES -->
+  <div class="supplier-strip">
+    <div class="supplier-inner">
+      <div class="supplier-feat">
+        <div class="sf-icon">🏭</div>
+        <div>
+          <div class="sf-title">Source from Industry Hubs</div>
+          <div class="sf-desc">Connect with verified manufacturers directly</div>
+        </div>
+      </div>
+      <div class="supplier-feat">
+        <div class="sf-icon">🎨</div>
+        <div>
+          <div class="sf-title">Customize Your Products</div>
+          <div class="sf-desc">OEM & ODM options available</div>
+        </div>
+      </div>
+      <div class="supplier-feat">
+        <div class="sf-icon">✈️</div>
+        <div>
+          <div class="sf-title">Fast, Reliable Shipping</div>
+          <div class="sf-desc">By ocean or air freight worldwide</div>
+        </div>
+      </div>
+      <div class="supplier-feat">
+        <div class="sf-icon">🔍</div>
+        <div>
+          <div class="sf-title">Product Monitoring</div>
+          <div class="sf-desc">Quality inspection & assurance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPPLIERS BY REGION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Suppliers by <span>Region</span></div>
+    </div>
+    <div class="region-grid">
+      <div class="region-card"><div class="region-flag">🇦🇪</div><div class="region-name">Arabic Emirates</div><div class="region-url">shopname.ae</div></div>
+      <div class="region-card"><div class="region-flag">🇦🇺</div><div class="region-name">Australia</div><div class="region-url">shopname.com.au</div></div>
+      <div class="region-card"><div class="region-flag">🇺🇸</div><div class="region-name">United States</div><div class="region-url">shopname.com</div></div>
+      <div class="region-card"><div class="region-flag">🇷🇺</div><div class="region-name">Russia</div><div class="region-url">shopname.ru</div></div>
+      <div class="region-card"><div class="region-flag">🇮🇹</div><div class="region-name">Italy</div><div class="region-url">shopname.it</div></div>
+      <div class="region-card"><div class="region-flag">🇩🇰</div><div class="region-name">Denmark</div><div class="region-url">shopname.dk</div></div>
+      <div class="region-card"><div class="region-flag">🇫🇷</div><div class="region-name">France</div><div class="region-url">shopname.fr</div></div>
+      <div class="region-card"><div class="region-flag">ch</div><div class="region-name">China</div><div class="region-url">shopname.cn</div></div>
+      <div class="region-card"><div class="region-flag">🇬🇧</div><div class="region-name">Great Britain</div><div class="region-url">shopname.co.uk</div></div>
+      <div class="region-card"><div class="region-flag">🇩🇪</div><div class="region-name">Germany</div><div class="region-url">shopname.de</div></div>
+    </div>
+  </div>
+
+  <!-- INQUIRY FORM -->
+  <div class="section" style="padding-top:0;">
+    <div style="background:linear-gradient(135deg,#f0f4ff,#fff);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px;max-width:800px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:28px;">
+        <div style="font-family:var(--font);font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:8px;">An Easy Way to Send Requests</div>
+        <div style="font-size:14px;color:var(--text-muted);">Connect with suppliers and get custom quotes instantly</div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>What Item Do You Need?</label><input type="text" placeholder="e.g. Smart Watches, 500 pcs" /></div>
+        <div class="form-group"><label>Quantity</label><input type="number" placeholder="e.g. 100" /></div>
+      </div>
+      <div class="form-group" style="margin-bottom:16px;"><label>More Details</label><textarea placeholder="Describe your requirements, target price, delivery time, etc."></textarea></div>
+      <button style="background:var(--primary);color:#fff;border:none;padding:13px 32px;border-radius:10px;font-size:15px;font-weight:700;font-family:var(--font);cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='var(--primary-dark)'" onmouseout="this.style.background='var(--primary)'">Send Inquiry →</button>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-inner">
+      <div class="trust-item"><span class="trust-icon">🔒</span><div class="trust-text"><h4>Secure Payment</h4><p>100% protected transactions</p></div></div>
+      <div class="trust-item"><span class="trust-icon">🎧</span><div class="trust-text"><h4>Customer Support</h4><p>24/7 live support available</p></div></div>
+      <div class="trust-item"><span class="trust-icon">🚚</span><div class="trust-text"><h4>Free Delivery</h4><p>On orders above $50</p></div></div>
+      <div class="trust-item"><span class="trust-icon">↩️</span><div class="trust-text"><h4>Easy Returns</h4><p>30 day return policy</p></div></div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter">
+    <h2>Subscribe to Our Newsletter</h2>
+    <p>Get daily news on upcoming offers from many suppliers all over the world</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="Enter your email address..." />
+      <button class="btn-subscribe">Subscribe</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">Shop<span style="color:var(--accent)">Nova</span></div>
+        <p>Best information about the company goes here. We provide the best global marketplace experience connecting buyers and suppliers worldwide.</p>
+        <div class="footer-socials">
+          <div class="social-btn">𝕏</div>
+          <div class="social-btn">f</div>
+          <div class="social-btn">in</div>
+          <div class="social-btn">▶</div>
+          <div class="social-btn">📸</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Find Store</a></li>
+            <li><a href="#">Categories</a></li>
+            <li><a href="#">Blogs</a></li>
+            <li><a href="#">Partnership</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Find Store</a></li>
+            <li><a href="#">Categories</a></li>
+            <li><a href="#">Blogs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Information</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Money Refund</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>For Users</h4>
+          <ul>
+            <li><a href="#">Login</a></li>
+            <li><a href="#">Register</a></li>
+            <li><a href="#">Settings</a></li>
+            <li><a href="#">My Orders</a></li>
+            <li><a href="#">Get App</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 ShopNova Ecommerce. All rights reserved.</div>
+      <div style="display:flex;gap:16px;">
+        <a href="#" style="color:rgba(255,255,255,0.4);font-size:12px;">Privacy Policy</a>
+        <a href="#" style="color:rgba(255,255,255,0.4);font-size:12px;">Terms of Service</a>
+        <span>🌐 English</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ========================= PRODUCT LISTING PAGE ========================= -->
+<div class="page" id="page-listing">
+  <div style="background:var(--surface);border-bottom:1px solid var(--border);padding:10px 48px;font-size:13px;color:var(--text-muted);">
+    <span onclick="showPage('home')" style="cursor:pointer;color:var(--primary);">Home</span> › <span>Electronics</span> › <span style="color:var(--text-primary);font-weight:500;">Mobile Accessories</span>
+  </div>
+
+  <div class="listing-layout">
+    <!-- FILTER SIDEBAR -->
+    <div class="filter-sidebar fade-in">
+      <div class="filter-title">🎛 Filters</div>
+
+      <div class="filter-group">
+        <h4>Category</h4>
+        <div class="filter-option active"><input type="checkbox" id="c1" checked /><label for="c1">Mobile Accessory</label></div>
+        <div class="filter-option"><input type="checkbox" id="c2" /><label for="c2">Electronics</label></div>
+        <div class="filter-option"><input type="checkbox" id="c3" /><label for="c3">Smartphones</label></div>
+        <div class="filter-option"><input type="checkbox" id="c4" /><label for="c4">Modern Tech</label></div>
+        <a href="#" style="font-size:12px;color:var(--primary);font-weight:600;">See all →</a>
+      </div>
+
+      <hr class="divider" style="margin:16px 0;">
+
+      <div class="filter-group">
+        <h4>Brands</h4>
+        <div class="filter-option active"><input type="checkbox" id="b1" checked /><label for="b1">Samsung</label></div>
+        <div class="filter-option"><input type="checkbox" id="b2" /><label for="b2">Apple</label></div>
+        <div class="filter-option"><input type="checkbox" id="b3" /><label for="b3">Huawei</label></div>
+        <div class="filter-option"><input type="checkbox" id="b4" /><label for="b4">Pocco</label></div>
+        <div class="filter-option"><input type="checkbox" id="b5" /><label for="b5">Lenovo</label></div>
+        <a href="#" style="font-size:12px;color:var(--primary);font-weight:600;">See all →</a>
+      </div>
+
+      <hr class="divider" style="margin:16px 0;">
+
+      <div class="filter-group">
+        <h4>Features</h4>
+        <div class="filter-option"><input type="checkbox" id="f1" /><label for="f1">Metallic</label></div>
+        <div class="filter-option"><input type="checkbox" id="f2" /><label for="f2">Plastic Cover</label></div>
+        <div class="filter-option"><input type="checkbox" id="f3" /><label for="f3">8GB RAM</label></div>
+        <div class="filter-option"><input type="checkbox" id="f4" /><label for="f4">Super Power</label></div>
+        <div class="filter-option"><input type="checkbox" id="f5" /><label for="f5">Large Memory</label></div>
+      </div>
+
+      <hr class="divider" style="margin:16px 0;">
+
+      <div class="filter-group">
+        <h4>Price Range</h4>
+        <div class="price-range-inputs">
+          <input type="number" placeholder="Min" />
+          <input type="number" placeholder="Max" />
+        </div>
+        <button class="btn-apply">Apply</button>
+      </div>
+
+      <hr class="divider" style="margin:16px 0;">
+
+      <div class="filter-group">
+        <h4>Condition</h4>
+        <div class="filter-option active"><input type="radio" name="cond" id="any" checked /><label for="any">Any</label></div>
+        <div class="filter-option"><input type="radio" name="cond" id="ref" /><label for="ref">Refurbished</label></div>
+        <div class="filter-option"><input type="radio" name="cond" id="new" /><label for="new">Brand New</label></div>
+        <div class="filter-option"><input type="radio" name="cond" id="old" /><label for="old">Old Items</label></div>
+      </div>
+
+      <hr class="divider" style="margin:16px 0;">
+
+      <div class="filter-group">
+        <h4>Ratings</h4>
+        <div class="filter-option"><input type="radio" name="rating" id="r5" /><label for="r5"><span class="stars-filter">★★★★★</span> 5 stars</label></div>
+        <div class="filter-option active"><input type="radio" name="rating" id="r4" checked /><label for="r4"><span class="stars-filter">★★★★☆</span> 4 stars+</label></div>
+        <div class="filter-option"><input type="radio" name="rating" id="r3" /><label for="r3"><span class="stars-filter">★★★☆☆</span> 3 stars+</label></div>
+      </div>
+    </div>
+
+    <!-- MAIN LISTING -->
+    <div class="listing-main">
+      <div class="listing-header">
+        <div class="listing-count"><strong>12,911 items</strong> in Mobile Accessory</div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <label style="font-size:13px;color:var(--text-muted);">Sort by:</label>
+          <select class="listing-sort">
+            <option>Featured</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Best Rating</option>
+            <option>Most Orders</option>
+          </select>
+          <div class="view-toggle">
+            <button class="view-btn active" id="gridBtn" onclick="setView('grid')">⊞</button>
+            <button class="view-btn" id="listBtn" onclick="setView('list')">☰</button>
+          </div>
+          <label style="font-size:13px;display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" style="accent-color:var(--primary);"/> Verified only</label>
+        </div>
+      </div>
+
+      <div class="tag-strip">
+        <div class="tag">Samsung <span class="rm" onclick="this.parentElement.remove()">×</span></div>
+        <div class="tag">4 stars+ <span class="rm" onclick="this.parentElement.remove()">×</span></div>
+        <div class="tag">Brand New <span class="rm" onclick="this.parentElement.remove()">×</span></div>
+        <div style="font-size:12px;color:var(--danger);font-weight:600;cursor:pointer;margin-left:auto;" onclick="document.querySelectorAll('.tag').forEach(t=>t.remove())">Clear all</div>
+      </div>
+
+      <div class="listing-grid" id="listingGrid">
+        <!-- Product cards -->
+        <div class="product-card fade-in delay-1" onclick="showPage('detail')">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&q=80" alt="Canon Camera" />
+            <span class="badge badge-sale">-12%</span>
+            <button class="fav-btn">♡</button>
+            <div class="card-actions">
+              <button class="btn-cart" onclick="addToCart(event)">Add to Cart</button>
+              <button class="btn-quick">👁</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Canon Camera EOS 2000</div>
+            <div class="card-cat">Photography</div>
+            <div class="card-rating"><span class="stars">★★★★☆</span><span class="rating-val">7.5</span><span class="rating-count">· 154 orders · Free Ship</span></div>
+            <div class="card-price"><span class="price-new">$998.00</span><span class="price-old">$1,128.00</span></div>
+          </div>
+        </div>
+
+        <div class="product-card fade-in delay-2" onclick="showPage('detail')">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&q=80" alt="GoPro" />
+            <button class="fav-btn">♡</button>
+            <div class="card-actions">
+              <button class="btn-cart" onclick="addToCart(event)">Add to Cart</button>
+              <button class="btn-quick">👁</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">GoPro HERO6 4K Action</div>
+            <div class="card-cat">Action Cameras</div>
+            <div class="card-rating"><span class="stars">★★★★☆</span><span class="rating-val">7.5</span><span class="rating-count">· 154 orders · Free Ship</span></div>
+            <div class="card-price"><span class="price-new">$998.00</span></div>
+          </div>
+        </div>
+
+        <div class="product-card fade-in delay-3" onclick="showPage('detail')">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80" alt="Laptop" />
+            <span class="badge badge-hot">HOT</span>
+            <button class="fav-btn">♡</button>
+            <div class="card-actions">
+              <button class="btn-cart" onclick="addToCart(event)">Add to Cart</button>
+              <button class="btn-quick">👁</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Premium Laptop 14"</div>
+            <div class="card-cat">Computers</div>
+            <div class="card-rating"><span class="stars">★★★★★</span><span class="rating-val">9.2</span><span class="rating-count">· 302 orders · Free Ship</span></div>
+            <div class="card-price"><span class="price-new">$998.00</span><span class="price-old">$1,128.00</span></div>
+          </div>
+        </div>
+
+        <div class="product-card fade-in" onclick="showPage('detail')">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" alt="Watch" />
+            <button class="fav-btn">♡</button>
+            <div class="card-actions">
+              <button class="btn-cart" onclick="addToCart(event)">Add to Cart</button>
+              <button class="btn-quick">👁</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Smart Watch Pro X</div>
+            <div class="card-cat">Wearables</div>
+            <div class="card-rating"><span class="stars">★★★★☆</span><span class="rating-val">7.5</span><span class="rating-count">· 98 orders · Free Ship</span></div>
+            <div class="card-price"><span class="price-new">$998.00</span></div>
+          </div>
+        </div>
+
+        <div class="product-card fade-in" onclick="showPage('detail')">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" alt="Headphones" />
+            <span class="badge badge-new">NEW</span>
+            <button class="fav-btn">♡</button>
+            <div class="card-actions">
+              <button class="btn-cart" onclick="addToCart(event)">Add to Cart</button>
+              <button class="btn-quick">👁</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Wireless Headphones</div>
+            <div class="card-cat">Audio</div>
+            <div class="card-rating"><span class="stars">★★★★★</span><span class="rating-val">8.8</span><span class="rating-count">· 511 orders · Free Ship</span></div>
+            <div class="card-price"><span class="price-new">$998.00</span></div>
+          </div>
+        </div>
+
+        <div class="product-card fade-in" onclick="showPage('detail')">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&q=80" alt="Gaming" />
+            <button class="fav-btn">♡</button>
+            <div class="card-actions">
+              <button class="btn-cart" onclick="addToCart(event)">Add to Cart</button>
+              <button class="btn-quick">👁</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">Gaming Headset + Mic</div>
+            <div class="card-cat">Gaming</div>
+            <div class="card-rating"><span class="stars">★★★★☆</span><span class="rating-val">6.9</span><span class="rating-count">· 77 orders · Free Ship</span></div>
+            <div class="card-price"><span class="price-new">$998.00</span><span class="price-old">$1,128.00</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="pagination">
+        <button class="page-btn">‹</button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <span style="padding:0 8px;color:var(--text-muted);">...</span>
+        <button class="page-btn">10</button>
+        <button class="page-btn">›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Newsletter + Footer same as home -->
+  <div class="newsletter">
+    <h2>Subscribe to Our Newsletter</h2>
+    <p>Get daily news on upcoming offers from many suppliers all over the world</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="Enter your email address..." />
+      <button class="btn-subscribe">Subscribe</button>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">Shop<span style="color:var(--accent)">Nova</span></div>
+        <p>Best information about the company goes here. Global marketplace connecting buyers and suppliers.</p>
+        <div class="footer-socials">
+          <div class="social-btn">𝕏</div><div class="social-btn">f</div><div class="social-btn">in</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col"><h4>About</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Find Store</a></li><li><a href="#">Categories</a></li><li><a href="#">Blogs</a></li></ul></div>
+        <div class="footer-col"><h4>Information</h4><ul><li><a href="#">Help Center</a></li><li><a href="#">Money Refund</a></li><li><a href="#">Shipping</a></li><li><a href="#">Contact Us</a></li></ul></div>
+        <div class="footer-col"><h4>For Users</h4><ul><li><a href="#">Login</a></li><li><a href="#">Register</a></li><li><a href="#">My Orders</a></li><li><a href="#">Settings</a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div>© 2025 ShopNova. All rights reserved.</div><div>🌐 English</div></div>
+  </footer>
+</div>
+
+<!-- ========================= PRODUCT DETAIL PAGE ========================= -->
+<div class="page" id="page-detail">
+  <div class="detail-layout">
+    <div class="breadcrumb">
+      <span onclick="showPage('home')" style="cursor:pointer;color:var(--primary);">Home</span>
+      <span class="sep">›</span>
+      <span onclick="showPage('listing')" style="cursor:pointer;color:var(--primary);">Clothing</span>
+      <span class="sep">›</span>
+      <span onclick="showPage('listing')" style="cursor:pointer;color:var(--primary);">Men's Wear</span>
+      <span class="sep">›</span>
+      <span>Long Sleeve T-Shirt</span>
+    </div>
+
+    <div class="detail-top">
+      <!-- Gallery -->
+      <div class="detail-gallery fade-in">
+        <div class="main-img-wrap">
+          <img id="mainImg" src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&q=80" alt="Product" />
+        </div>
+        <div class="img-thumbs">
+          <div class="thumb active" onclick="changeImg(this,'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=400&q=80')"><img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&q=80" /></div>
+          <div class="thumb" onclick="changeImg(this,'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80')"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=100&q=80" /></div>
+          <div class="thumb" onclick="changeImg(this,'https://images.unsplash.com/photo-1544441893-675973e31985?w=400&q=80')"><img src="https://images.unsplash.com/photo-1544441893-675973e31985?w=100&q=80" /></div>
+          <div class="thumb" onclick="changeImg(this,'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80')"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=100&q=80" /></div>
+          <div class="thumb" onclick="changeImg(this,'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=400&q=80&sat=-100')"><img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=100&q=80&sat=-100" /></div>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="detail-info fade-in delay-1">
+        <div class="detail-brand">✓ Verified Seller · Guanjoi Trading LLC</div>
+        <div class="detail-name">Mens Long Sleeve T-Shirt Cotton Base Layer Slim Muscle</div>
+        <div class="detail-meta">
+          <div class="detail-rating"><span class="stars">★★★★☆</span><span style="font-size:14px;font-weight:600;margin-left:4px;">9.3</span><span style="font-size:13px;color:var(--text-muted);margin-left:4px;">(32 reviews)</span></div>
+          <span class="detail-stock">● In Stock</span>
+          <span class="detail-sold">154 sold</span>
+        </div>
+
+        <div class="detail-price-box">
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;font-family:var(--font);font-weight:600;">BULK PRICING</div>
+          <div class="price-tiers">
+            <div class="tier active">
+              <div class="tier-range">50–100 pcs</div>
+              <div class="tier-price">$98.00</div>
+            </div>
+            <div class="tier">
+              <div class="tier-range">100–700 pcs</div>
+              <div class="tier-price">$90.00</div>
+            </div>
+            <div class="tier">
+              <div class="tier-range">700+ pcs</div>
+              <div class="tier-price">$78.00</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--success);margin-top:8px;font-weight:600;">💰 Price: Negotiable</div>
+        </div>
+
+        <div class="detail-options">
+          <div class="option-label">Size</div>
+          <div class="option-chips">
+            <div class="chip">XS</div>
+            <div class="chip active">S</div>
+            <div class="chip">M</div>
+            <div class="chip">L</div>
+            <div class="chip">XL</div>
+            <div class="chip">2XL</div>
+          </div>
+        </div>
+
+        <div class="detail-options">
+          <div class="option-label">Color</div>
+          <div class="option-chips">
+            <div class="chip active">White</div>
+            <div class="chip">Black</div>
+            <div class="chip">Navy</div>
+            <div class="chip">Gray</div>
+            <div class="chip">Red</div>
+          </div>
+        </div>
+
+        <div class="detail-options">
+          <div class="option-label">Quantity</div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <input class="qty-input" type="number" value="1" id="qtyInput" min="1" />
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+
+        <div class="detail-actions">
+          <button class="btn-add-cart" onclick="addToCart(event)">🛒 Add to Cart</button>
+          <button class="btn-buy-now" onclick="showPage('cart')">⚡ Buy Now</button>
+          <button class="btn-wishlist">♡</button>
+        </div>
+
+        <div class="detail-specs">
+          <div class="spec-row"><span class="spec-key">Type</span><span class="spec-val">Classic Shirt</span></div>
+          <div class="spec-row"><span class="spec-key">Material</span><span class="spec-val">100% Cotton</span></div>
+          <div class="spec-row"><span class="spec-key">Design</span><span class="spec-val">Modern & Slim Fit</span></div>
+          <div class="spec-row"><span class="spec-key">Customization</span><span class="spec-val">Custom logo & packages</span></div>
+          <div class="spec-row"><span class="spec-key">Protection</span><span class="spec-val">Refund Policy</span></div>
+          <div class="spec-row"><span class="spec-key">Warranty</span><span class="spec-val">2 years full warranty</span></div>
+        </div>
+      </div>
+
+      <!-- Seller Card -->
+      <div class="seller-card fade-in delay-2">
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">📍 Germany, Berlin</div>
+        <div class="seller-header">
+          <div class="seller-avatar">G</div>
+          <div>
+            <div class="seller-name">Guanjoi Trading LLC</div>
+            <div class="seller-verified">✓ Verified Seller</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">🌍 Worldwide Shipping</div>
+        <div class="seller-stats">
+          <div class="stat-item"><div class="stat-val">98%</div><div class="stat-key">Response</div></div>
+          <div class="stat-item"><div class="stat-val">4.8★</div><div class="stat-key">Rating</div></div>
+          <div class="stat-item"><div class="stat-val">5yrs</div><div class="stat-key">On Platform</div></div>
+          <div class="stat-item"><div class="stat-val">2.4k</div><div class="stat-key">Orders</div></div>
+        </div>
+        <button class="btn-inquiry">✉️ Send Inquiry</button>
+        <button class="btn-save">💾 Save for Later</button>
+        <div class="ship-info">
+          <span>🚢 Ocean freight available</span>
+          <span>✈️ Air freight available</span>
+          <span>🔒 Trade assurance</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="detail-tabs">
+      <div class="tab-list">
+        <button class="tab-btn active" onclick="switchTab(this,'desc')">Description</button>
+        <button class="tab-btn" onclick="switchTab(this,'specs')">Specifications</button>
+        <button class="tab-btn" onclick="switchTab(this,'reviews')">Reviews (32)</button>
+        <button class="tab-btn" onclick="switchTab(this,'shipping')">Shipping & Returns</button>
+      </div>
+
+      <div class="tab-content active" id="tab-desc">
+        <div class="desc-text">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <br>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <br>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;">
+            <div style="display:flex;align-items:flex-start;gap:10px;padding:14px;background:var(--bg);border-radius:10px;">
+              <span style="font-size:20px;">✅</span>
+              <div><div style="font-weight:700;font-family:var(--font);font-size:14px;margin-bottom:4px;">Premium Quality</div><div style="font-size:13px;color:var(--text-muted);">Made with highest quality cotton materials</div></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:10px;padding:14px;background:var(--bg);border-radius:10px;">
+              <span style="font-size:20px;">🎨</span>
+              <div><div style="font-weight:700;font-family:var(--font);font-size:14px;margin-bottom:4px;">Custom Branding</div><div style="font-size:13px;color:var(--text-muted);">Available with custom logo and packaging</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-specs">
+        <table class="specs-table">
+          <tr><td>Model</td><td>#8786867</td></tr>
+          <tr><td>Style</td><td>Classic Style</td></tr>
+          <tr><td>Certificate</td><td>ISO-898921212</td></tr>
+          <tr><td>Size</td><td>34mm × 450mm × 19mm</td></tr>
+          <tr><td>Material</td><td>100% Cotton</td></tr>
+          <tr><td>Weight</td><td>180gsm</td></tr>
+          <tr><td>Colors Available</td><td>White, Black, Navy, Gray, Red</td></tr>
+          <tr><td>MOQ</td><td>50 pieces</td></tr>
+          <tr><td>Lead Time</td><td>15–20 business days</td></tr>
+        </table>
+      </div>
+
+      <div class="tab-content" id="tab-reviews">
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div style="background:var(--bg);padding:20px;border-radius:12px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:42px;height:42px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--font);flex-shrink:0;">J</div>
+              <div style="flex:1;">
+                <div style="display:flex;justify-content:space-between;"><div style="font-weight:700;font-family:var(--font);">John D.</div><div style="font-size:12px;color:var(--text-muted);">2 days ago</div></div>
+                <div style="color:var(--warning);margin:4px 0;">★★★★★</div>
+                <div style="font-size:14px;color:var(--text-secondary);">Excellent quality product. The material is very soft and comfortable. Fits perfectly as described. Would definitely order again!</div>
+              </div>
+            </div>
+          </div>
+          <div style="background:var(--bg);padding:20px;border-radius:12px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--font);flex-shrink:0;">M</div>
+              <div style="flex:1;">
+                <div style="display:flex;justify-content:space-between;"><div style="font-weight:700;font-family:var(--font);">Maria S.</div><div style="font-size:12px;color:var(--text-muted);">5 days ago</div></div>
+                <div style="color:var(--warning);margin:4px 0;">★★★★☆</div>
+                <div style="font-size:14px;color:var(--text-secondary);">Good product, shipping was fast. Color matches the photos. Slightly different shade but still acceptable.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-shipping">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div style="padding:20px;background:var(--bg);border-radius:12px;">
+            <div style="font-family:var(--font);font-size:16px;font-weight:700;margin-bottom:12px;">🚚 Shipping</div>
+            <div style="font-size:14px;color:var(--text-secondary);line-height:1.8;">Free standard shipping on orders over $50. Express delivery available. Ocean freight for bulk orders. Air freight for urgent deliveries.</div>
+          </div>
+          <div style="padding:20px;background:var(--bg);border-radius:12px;">
+            <div style="font-family:var(--font);font-size:16px;font-weight:700;margin-bottom:12px;">↩️ Returns</div>
+            <div style="font-size:14px;color:var(--text-secondary);line-height:1.8;">30-day return policy. Items must be unused and in original packaging. Contact seller directly for bulk order returns.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- YOU MAY LIKE -->
+    <div style="margin-top:48px;">
+      <div class="section-header">
+        <div class="section-title">You May <span>Also Like</span></div>
+        <button class="btn-view-all" onclick="showPage('listing')">View All</button>
+      </div>
+      <div class="product-grid" style="grid-template-columns:repeat(5,1fr)">
+        <div class="product-card fade-in" onclick="showPage('detail')"><div class="product-img-wrap"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" /><div class="card-actions"><button class="btn-cart" onclick="addToCart(event)">Add to Cart</button></div></div><div class="card-body"><div class="card-name">Men Blazer Sets</div><div class="card-price"><span class="price-new">$7.00–$99.50</span></div></div></div>
+        <div class="product-card fade-in" onclick="showPage('detail')"><div class="product-img-wrap"><img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=300&q=80" /><div class="card-actions"><button class="btn-cart" onclick="addToCart(event)">Add to Cart</button></div></div><div class="card-body"><div class="card-name">Polo Contrast Shirt</div><div class="card-price"><span class="price-new">$7.00–$99.50</span></div></div></div>
+        <div class="product-card fade-in" onclick="showPage('detail')"><div class="product-img-wrap"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=80" /><div class="card-actions"><button class="btn-cart" onclick="addToCart(event)">Add to Cart</button></div></div><div class="card-body"><div class="card-name">Apple Watch Space</div><div class="card-price"><span class="price-new">$7.00–$99.50</span></div></div></div>
+        <div class="product-card fade-in" onclick="showPage('detail')"><div class="product-img-wrap"><img src="https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?w=300&q=80" /><div class="card-actions"><button class="btn-cart" onclick="addToCart(event)">Add to Cart</button></div></div><div class="card-body"><div class="card-name">Basketball Socks</div><div class="card-price"><span class="price-new">$7.00–$99.50</span></div></div></div>
+        <div class="product-card fade-in" onclick="showPage('detail')"><div class="product-img-wrap"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=300&q=80" /><div class="card-actions"><button class="btn-cart" onclick="addToCart(event)">Add to Cart</button></div></div><div class="card-body"><div class="card-name">Summer T-Shirts</div><div class="card-price"><span class="price-new">$7.00–$99.50</span></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMO BANNER -->
+  <div style="background:linear-gradient(90deg,var(--accent),#FF8C42);padding:20px 48px;display:flex;align-items:center;justify-content:space-between;margin-top:32px;">
+    <div>
+      <div style="font-family:var(--font);font-size:18px;font-weight:800;color:#fff;">Super Discount on More Than $100 USD!</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.8);margin-top:4px;">Have you ever finally just write dummy info</div>
+    </div>
+    <button onclick="showPage('listing')" style="background:#fff;color:var(--accent);border:none;padding:12px 24px;border-radius:10px;font-weight:700;font-family:var(--font);cursor:pointer;font-size:14px;">Shop Now →</button>
+  </div>
+
+  <!-- Newsletter + Footer -->
+  <div class="newsletter">
+    <h2>Subscribe to Our Newsletter</h2>
+    <p>Get daily news on upcoming offers from many suppliers all over the world</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="Enter your email address..." />
+      <button class="btn-subscribe">Subscribe</button>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><div class="logo">Shop<span style="color:var(--accent)">Nova</span></div><p>Best information about the company goes here. Global marketplace connecting buyers and suppliers.</p></div>
+      <div class="footer-links">
+        <div class="footer-col"><h4>About</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Categories</a></li><li><a href="#">Blogs</a></li></ul></div>
+        <div class="footer-col"><h4>Information</h4><ul><li><a href="#">Help Center</a></li><li><a href="#">Shipping</a></li><li><a href="#">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>For Users</h4><ul><li><a href="#">Login</a></li><li><a href="#">Register</a></li><li><a href="#">My Orders</a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div>© 2025 ShopNova. All rights reserved.</div><div>🌐 English</div></div>
+  </footer>
+</div>
+
+<!-- ========================= CART PAGE ========================= -->
+<div class="page" id="page-cart">
+  <div class="cart-layout">
+    <div class="cart-items">
+      <div style="font-family:var(--font);font-size:22px;font-weight:800;margin-bottom:20px;">🛒 My Cart <span style="font-size:16px;font-weight:500;color:var(--text-muted);">(3 items)</span></div>
+
+      <div class="cart-header-row">
+        <div>Product</div>
+        <div>Price</div>
+        <div>Quantity</div>
+        <div>Subtotal</div>
+        <div></div>
+      </div>
+
+      <div class="cart-item-row fade-in">
+        <div class="cart-product">
+          <img class="cart-img" src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=200&q=80" alt="T-shirt" />
+          <div>
+            <div class="cart-pname">T-Shirts with Multiple Colors</div>
+            <div class="cart-pmeta">Size: Medium · Color: Blue · Material: Cotton</div>
+            <div class="cart-pseller">Seller: Artel Market</div>
+          </div>
+        </div>
+        <div class="cart-price-cell">$39.00</div>
+        <div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="this.nextElementSibling.value=Math.max(1,+this.nextElementSibling.value-1);updateCart()">−</button>
+            <input class="qty-input" type="number" value="3" min="1" style="width:50px;" onchange="updateCart()" />
+            <button class="qty-btn" onclick="this.previousElementSibling.value=+this.previousElementSibling.value+1;updateCart()">+</button>
+          </div>
+        </div>
+        <div class="cart-price-cell">$39.00</div>
+        <button class="cart-remove" title="Remove">🗑</button>
+      </div>
+
+      <div class="cart-item-row fade-in delay-1">
+        <div class="cart-product">
+          <img class="cart-img" src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=200&q=80" alt="Jeans" />
+          <div>
+            <div class="cart-pname">Jeans Shorts for Men</div>
+            <div class="cart-pmeta">Size: Large · Color: Blue · Material: Denim</div>
+            <div class="cart-pseller">Seller: Best Factory LLC</div>
+          </div>
+        </div>
+        <div class="cart-price-cell">$78.99</div>
+        <div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="this.nextElementSibling.value=Math.max(1,+this.nextElementSibling.value-1)">−</button>
+            <input class="qty-input" type="number" value="9" min="1" style="width:50px;" />
+            <button class="qty-btn" onclick="this.previousElementSibling.value=+this.previousElementSibling.value+1">+</button>
+          </div>
+        </div>
+        <div class="cart-price-cell">$78.99</div>
+        <button class="cart-remove">🗑</button>
+      </div>
+
+      <div class="cart-item-row fade-in delay-2">
+        <div class="cart-product">
+          <img class="cart-img" src="https://images.unsplash.com/photo-1544441893-675973e31985?w=200&q=80" alt="Coat" />
+          <div>
+            <div class="cart-pname">Brown Winter Coat</div>
+            <div class="cart-pmeta">Size: Medium · Color: Brown</div>
+            <div class="cart-pseller">Seller: Artel Market</div>
+          </div>
+        </div>
+        <div class="cart-price-cell">$170.50</div>
+        <div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="this.nextElementSibling.value=Math.max(1,+this.nextElementSibling.value-1)">−</button>
+            <input class="qty-input" type="number" value="1" min="1" style="width:50px;" />
+            <button class="qty-btn" onclick="this.previousElementSibling.value=+this.previousElementSibling.value+1">+</button>
+          </div>
+        </div>
+        <div class="cart-price-cell">$170.50</div>
+        <button class="cart-remove">🗑</button>
+      </div>
+
+      <div class="cart-actions-row">
+        <button class="btn-clear">🗑 Remove All</button>
+        <button class="btn-continue" onclick="showPage('listing')">← Continue Shopping</button>
+      </div>
+
+      <!-- COUPON -->
+      <div class="coupon-box">
+        <input class="coupon-input" type="text" placeholder="Have a coupon? Enter code..." />
+        <button class="btn-coupon">Apply</button>
+      </div>
+
+      <!-- TRUST -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px;">
+        <div style="display:flex;align-items:center;gap:10px;padding:14px;background:var(--bg);border-radius:10px;font-size:13px;">
+          <span style="font-size:22px;">🔒</span><div><div style="font-weight:700;font-family:var(--font);">Secure Payment</div><div style="color:var(--text-muted);font-size:12px;">100% protected</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:14px;background:var(--bg);border-radius:10px;font-size:13px;">
+          <span style="font-size:22px;">🎧</span><div><div style="font-weight:700;font-family:var(--font);">Customer Support</div><div style="color:var(--text-muted);font-size:12px;">24/7 available</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:14px;background:var(--bg);border-radius:10px;font-size:13px;">
+          <span style="font-size:22px;">🚚</span><div><div style="font-weight:700;font-family:var(--font);">Free Delivery</div><div style="color:var(--text-muted);font-size:12px;">Orders above $50</div></div>
+        </div>
+      </div>
+
+      <!-- SAVED FOR LATER -->
+      <div class="saved-section">
+        <div class="saved-title">Saved for Later</div>
+        <div class="saved-grid">
+          <div class="saved-card">
+            <img class="saved-img" src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=200&q=80" />
+            <div class="saved-body">
+              <div class="saved-name">GoPro HERO6 Action Camera</div>
+              <div class="saved-price">$99.50</div>
+            </div>
+            <button class="btn-move" onclick="addToCart(event)">Move to Cart</button>
+          </div>
+          <div class="saved-card">
+            <img class="saved-img" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80" />
+            <div class="saved-body">
+              <div class="saved-name">Wireless Headphones Pro</div>
+              <div class="saved-price">$99.50</div>
+            </div>
+            <button class="btn-move" onclick="addToCart(event)">Move to Cart</button>
+          </div>
+          <div class="saved-card">
+            <img class="saved-img" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80" />
+            <div class="saved-body">
+              <div class="saved-name">Smart Watch Silver</div>
+              <div class="saved-price">$99.50</div>
+            </div>
+            <button class="btn-move" onclick="addToCart(event)">Move to Cart</button>
+          </div>
+          <div class="saved-card">
+            <img class="saved-img" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=200&q=80" />
+            <div class="saved-body">
+              <div class="saved-name">Blue Leather Wallet</div>
+              <div class="saved-price">$80.95</div>
+            </div>
+            <button class="btn-move" onclick="addToCart(event)">Move to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="order-summary fade-in delay-2">
+      <div class="summary-title">Order Summary</div>
+      <div class="summary-row"><span class="key">Subtotal (3 items)</span><span class="val">$1,403.97</span></div>
+      <div class="summary-row discount"><span class="key">Discount</span><span class="val">− $60.00</span></div>
+      <div class="summary-row tax"><span class="key">Tax (1%)</span><span class="val">+ $14.00</span></div>
+      <div class="summary-row"><span class="key">Shipping</span><span class="val" style="color:var(--success);">Free</span></div>
+      <hr class="summary-divider">
+      <div class="summary-total"><span>Total</span><span>$1,357.97</span></div>
+      <button class="btn-checkout">Proceed to Checkout →</button>
+      <button class="btn-continue" style="width:100%;text-align:center;" onclick="showPage('home')">← Back to Shop</button>
+      <div class="secure-badges">
+        <div class="secure-item"><span class="si">🔒</span>Secure</div>
+        <div class="secure-item"><span class="si">💳</span>Visa/MC</div>
+        <div class="secure-item"><span class="si">📦</span>Tracked</div>
+      </div>
+      <div style="text-align:center;margin-top:16px;font-size:12px;color:var(--text-muted);">By proceeding, you agree to our Terms & Conditions</div>
+    </div>
+  </div>
+
+  <!-- PROMO BANNER -->
+  <div style="background:linear-gradient(90deg,var(--accent),#FF8C42);padding:20px 48px;display:flex;align-items:center;justify-content:space-between;">
+    <div>
+      <div style="font-family:var(--font);font-size:18px;font-weight:800;color:#fff;">Super Discount on More Than $100 USD!</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.8);">Have you ever finally just write dummy info</div>
+    </div>
+    <button onclick="showPage('listing')" style="background:#fff;color:var(--accent);border:none;padding:12px 24px;border-radius:10px;font-weight:700;font-family:var(--font);cursor:pointer;font-size:14px;">Shop Now →</button>
+  </div>
+
+  <div class="newsletter" style="margin-top:0;">
+    <h2>Subscribe to Our Newsletter</h2>
+    <p>Get daily news on upcoming offers from many suppliers all over the world</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="Enter your email address..." />
+      <button class="btn-subscribe">Subscribe</button>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><div class="logo">Shop<span style="color:var(--accent)">Nova</span></div><p>Best information about the company goes here.</p></div>
+      <div class="footer-links">
+        <div class="footer-col"><h4>About</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Find Store</a></li></ul></div>
+        <div class="footer-col"><h4>Information</h4><ul><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li></ul></div>
+        <div class="footer-col"><h4>For Users</h4><ul><li><a href="#">Login</a></li><li><a href="#">My Orders</a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div>© 2025 ShopNova. All rights reserved.</div><div>🌐 English</div></div>
+  </footer>
+</div>
+
+
+  <!-- 🔗 CONNECTION 2: External JavaScript file -->
+  <!-- ⚠️  MUST be placed just before </body> — never in <head> —
+       so that all HTML elements are available when the script runs. -->
+  <script src="script.js"></script>
+
+</body>
+</html>
